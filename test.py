@@ -47,7 +47,7 @@ cifar_classes = ["airplane", "automobile", "bird", "cat", "deer",
                  "dog", "frog", "horse", "ship", "truck"]
 
 # 공격 테스트용 샘플 준비 (최소 100개)
-NUM_SAMPLES = 100
+NUM_SAMPLES = 1000
 
 mnist_loader = DataLoader(mnist_test, batch_size=NUM_SAMPLES, shuffle=True)
 mnist_images, mnist_labels = next(iter(mnist_loader))
@@ -112,7 +112,12 @@ def save_visualization(model, images, adv_images, labels, preds, model_name, att
     fig.suptitle(title, fontsize=16, fontweight="bold")
     axes[0, 0].set_title("Original Image", fontsize=12)
     axes[0, 1].set_title("Adversarial Image", fontsize=12)
-    axes[0, 2].set_title("Perturbation (magnified)", fontsize=12)
+    if is_cifar:
+        axes[0, 2].set_title("Perturbation (magnified)\nscaled by: p * 0.5/eps + 0.5\ngray=no change, color=per-channel diff",
+                             fontsize=9)
+    else:
+        axes[0, 2].set_title("Perturbation (magnified)\nscaled by: p * 0.5/eps + 0.5\ngray=no change, white=+, black=-",
+                             fontsize=9)
 
     for i in range(num_show):
         orig = images[i].cpu()
@@ -195,40 +200,36 @@ for eps in eps_values:
     rate, s, t = evaluate_attack(mnist_model, mnist_images, mnist_labels, adv, "untargeted")
     print(f"  FGSM Untargeted: {rate:.1f}% ({s}/{t})")
     all_results[f"MNIST_FGSM_untargeted_eps{eps}"] = rate
-    if eps == 0.3:  # eps=0.3일 때 시각화 저장
-        preds = mnist_model(adv).argmax(dim=1)
-        save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
-                           "MNIST", "FGSM_untargeted", is_cifar=False, eps=eps)
+    preds = mnist_model(adv).argmax(dim=1)
+    save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
+                       "MNIST", "FGSM_untargeted", is_cifar=False, eps=eps)
 
     # Targeted FGSM
     adv = fgsm_targeted(mnist_model, mnist_images, mnist_targets, eps)
     rate, s, t = evaluate_attack(mnist_model, mnist_images, mnist_labels, adv, "targeted", mnist_targets)
     print(f"  FGSM Targeted:   {rate:.1f}% ({s}/{t})")
     all_results[f"MNIST_FGSM_targeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = mnist_model(adv).argmax(dim=1)
-        save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
-                           "MNIST", "FGSM_targeted", is_cifar=False, targets=mnist_targets, eps=eps)
+    preds = mnist_model(adv).argmax(dim=1)
+    save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
+                       "MNIST", "FGSM_targeted", is_cifar=False, targets=mnist_targets, eps=eps)
 
     # Untargeted PGD
     adv = pgd_untargeted(mnist_model, mnist_images, mnist_labels, pgd_k, eps, pgd_step)
     rate, s, t = evaluate_attack(mnist_model, mnist_images, mnist_labels, adv, "untargeted")
     print(f"  PGD Untargeted:  {rate:.1f}% ({s}/{t})")
     all_results[f"MNIST_PGD_untargeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = mnist_model(adv).argmax(dim=1)
-        save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
-                           "MNIST", "PGD_untargeted", is_cifar=False, eps=eps)
+    preds = mnist_model(adv).argmax(dim=1)
+    save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
+                       "MNIST", "PGD_untargeted", is_cifar=False, eps=eps)
 
     # Targeted PGD
     adv = pgd_targeted(mnist_model, mnist_images, mnist_targets, pgd_k, eps, pgd_step)
     rate, s, t = evaluate_attack(mnist_model, mnist_images, mnist_labels, adv, "targeted", mnist_targets)
     print(f"  PGD Targeted:    {rate:.1f}% ({s}/{t})")
     all_results[f"MNIST_PGD_targeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = mnist_model(adv).argmax(dim=1)
-        save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
-                           "MNIST", "PGD_targeted", is_cifar=False, targets=mnist_targets, eps=eps)
+    preds = mnist_model(adv).argmax(dim=1)
+    save_visualization(mnist_model, mnist_images, adv, mnist_labels, preds,
+                       "MNIST", "PGD_targeted", is_cifar=False, targets=mnist_targets, eps=eps)
 
 
 # --- CIFAR-10 공격 ---
@@ -244,40 +245,36 @@ for eps in eps_values:
     rate, s, t = evaluate_attack(cifar_model, cifar_images, cifar_labels, adv, "untargeted")
     print(f"  FGSM Untargeted: {rate:.1f}% ({s}/{t})")
     all_results[f"CIFAR10_FGSM_untargeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = cifar_model(adv).argmax(dim=1)
-        save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
-                           "CIFAR10", "FGSM_untargeted", is_cifar=True, eps=eps)
+    preds = cifar_model(adv).argmax(dim=1)
+    save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
+                       "CIFAR10", "FGSM_untargeted", is_cifar=True, eps=eps)
 
     # Targeted FGSM
     adv = fgsm_targeted(cifar_model, cifar_images, cifar_targets, eps)
     rate, s, t = evaluate_attack(cifar_model, cifar_images, cifar_labels, adv, "targeted", cifar_targets)
     print(f"  FGSM Targeted:   {rate:.1f}% ({s}/{t})")
     all_results[f"CIFAR10_FGSM_targeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = cifar_model(adv).argmax(dim=1)
-        save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
-                           "CIFAR10", "FGSM_targeted", is_cifar=True, targets=cifar_targets, eps=eps)
+    preds = cifar_model(adv).argmax(dim=1)
+    save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
+                       "CIFAR10", "FGSM_targeted", is_cifar=True, targets=cifar_targets, eps=eps)
 
     # Untargeted PGD
     adv = pgd_untargeted(cifar_model, cifar_images, cifar_labels, pgd_k, eps, pgd_step)
     rate, s, t = evaluate_attack(cifar_model, cifar_images, cifar_labels, adv, "untargeted")
     print(f"  PGD Untargeted:  {rate:.1f}% ({s}/{t})")
     all_results[f"CIFAR10_PGD_untargeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = cifar_model(adv).argmax(dim=1)
-        save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
-                           "CIFAR10", "PGD_untargeted", is_cifar=True, eps=eps)
+    preds = cifar_model(adv).argmax(dim=1)
+    save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
+                       "CIFAR10", "PGD_untargeted", is_cifar=True, eps=eps)
 
     # Targeted PGD
     adv = pgd_targeted(cifar_model, cifar_images, cifar_targets, pgd_k, eps, pgd_step)
     rate, s, t = evaluate_attack(cifar_model, cifar_images, cifar_labels, adv, "targeted", cifar_targets)
     print(f"  PGD Targeted:    {rate:.1f}% ({s}/{t})")
     all_results[f"CIFAR10_PGD_targeted_eps{eps}"] = rate
-    if eps == 0.3:
-        preds = cifar_model(adv).argmax(dim=1)
-        save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
-                           "CIFAR10", "PGD_targeted", is_cifar=True, targets=cifar_targets, eps=eps)
+    preds = cifar_model(adv).argmax(dim=1)
+    save_visualization(cifar_model, cifar_images, adv, cifar_labels, preds,
+                       "CIFAR10", "PGD_targeted", is_cifar=True, targets=cifar_targets, eps=eps)
 
 
 # ============================================================
