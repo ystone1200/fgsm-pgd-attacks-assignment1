@@ -2,10 +2,27 @@ import torch
 import torch.nn as nn
 import matplotlib.pyplot as plt
 import os
+import sys
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 from models import MNISTNet, CIFAR10Net, train_mnist, train_cifar10
 from attacks import fgsm_targeted, fgsm_untargeted, pgd_targeted, pgd_untargeted
+
+
+# 콘솔 출력을 파일에도 동시에 저장하는 클래스
+class Logger:
+    def __init__(self, filepath):
+        self.terminal = sys.stdout
+        self.log = open(filepath, "w", encoding="utf-8")
+
+    def write(self, message):
+        self.terminal.write(message)
+        self.log.write(message)
+
+    def flush(self):
+        self.terminal.flush()
+        self.log.flush()
+
 
 # 시드 고정 (재현성 보장)
 torch.manual_seed(42)
@@ -15,6 +32,9 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # 결과 저장 폴더 생성
 os.makedirs("results", exist_ok=True)
+
+# 실행 결과를 results/output.txt에 저장
+sys.stdout = Logger("results/output.txt")
 
 
 # ============================================================

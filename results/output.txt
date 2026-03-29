@@ -1,0 +1,158 @@
+============================================================
+Step 1: Training Models
+============================================================
+[MNIST] Training on cuda
+  Epoch 1/5 — Loss: 0.2114, Test Acc: 98.56%
+  Epoch 2/5 — Loss: 0.0785, Test Acc: 98.52%
+  Epoch 3/5 — Loss: 0.0606, Test Acc: 99.04%
+  Epoch 4/5 — Loss: 0.0528, Test Acc: 99.06%
+  Epoch 5/5 — Loss: 0.0453, Test Acc: 99.14%
+[MNIST] Model saved to mnist_model.pth (Accuracy: 99.14%)
+[CIFAR-10] Training on cuda
+  Epoch 1/30 — Loss: 1.5857, Test Acc: 51.15%
+  Epoch 2/30 — Loss: 1.1798, Test Acc: 59.50%
+  Epoch 3/30 — Loss: 1.0067, Test Acc: 59.09%
+  Epoch 4/30 — Loss: 0.8990, Test Acc: 73.09%
+  Epoch 5/30 — Loss: 0.8195, Test Acc: 74.05%
+  Epoch 6/30 — Loss: 0.7645, Test Acc: 74.25%
+  Epoch 7/30 — Loss: 0.7145, Test Acc: 79.14%
+  Epoch 8/30 — Loss: 0.6754, Test Acc: 77.00%
+  Epoch 9/30 — Loss: 0.6426, Test Acc: 80.85%
+  Epoch 10/30 — Loss: 0.6215, Test Acc: 81.53%
+  Epoch 11/30 — Loss: 0.5527, Test Acc: 83.93%
+  Epoch 12/30 — Loss: 0.5267, Test Acc: 84.98%
+  Epoch 13/30 — Loss: 0.5113, Test Acc: 83.53%
+  Epoch 14/30 — Loss: 0.4958, Test Acc: 83.90%
+  Epoch 15/30 — Loss: 0.4932, Test Acc: 84.88%
+  Epoch 16/30 — Loss: 0.4788, Test Acc: 84.77%
+  Epoch 17/30 — Loss: 0.4669, Test Acc: 85.10%
+  Epoch 18/30 — Loss: 0.4596, Test Acc: 85.88%
+  Epoch 19/30 — Loss: 0.4510, Test Acc: 86.37%
+  Epoch 20/30 — Loss: 0.4411, Test Acc: 85.96%
+  Epoch 21/30 — Loss: 0.4101, Test Acc: 87.19%
+  Epoch 22/30 — Loss: 0.3980, Test Acc: 87.67%
+  Epoch 23/30 — Loss: 0.3903, Test Acc: 87.59%
+  Epoch 24/30 — Loss: 0.3885, Test Acc: 87.21%
+  Epoch 25/30 — Loss: 0.3799, Test Acc: 87.33%
+  Epoch 26/30 — Loss: 0.3768, Test Acc: 87.86%
+  Epoch 27/30 — Loss: 0.3698, Test Acc: 86.68%
+  Epoch 28/30 — Loss: 0.3725, Test Acc: 87.62%
+  Epoch 29/30 — Loss: 0.3594, Test Acc: 87.99%
+  Epoch 30/30 — Loss: 0.3565, Test Acc: 88.65%
+[CIFAR-10] Model saved to cifar10_model.pth (Accuracy: 88.65%)
+
+============================================================
+Step 2: Loading Test Data
+============================================================
+MNIST test samples: 1000
+CIFAR-10 test samples: 1000
+
+============================================================
+Step 3: Running Attacks on MNIST
+============================================================
+
+--- MNIST eps=0.05 ---
+  FGSM Untargeted: 7.5% (75/1000)
+  Saved: results/MNIST_FGSM_untargeted_eps0.05.png
+  FGSM Targeted:   0.9% (9/1000)
+  Saved: results/MNIST_FGSM_targeted_eps0.05.png
+  PGD Untargeted:  16.4% (164/1000)
+  Saved: results/MNIST_PGD_untargeted_eps0.05.png
+  PGD Targeted:    2.3% (23/1000)
+  Saved: results/MNIST_PGD_targeted_eps0.05.png
+
+--- MNIST eps=0.1 ---
+  FGSM Untargeted: 37.4% (374/1000)
+  Saved: results/MNIST_FGSM_untargeted_eps0.1.png
+  FGSM Targeted:   6.9% (69/1000)
+  Saved: results/MNIST_FGSM_targeted_eps0.1.png
+  PGD Untargeted:  82.7% (827/1000)
+  Saved: results/MNIST_PGD_untargeted_eps0.1.png
+  PGD Targeted:    39.6% (396/1000)
+  Saved: results/MNIST_PGD_targeted_eps0.1.png
+
+--- MNIST eps=0.2 ---
+  FGSM Untargeted: 84.4% (844/1000)
+  Saved: results/MNIST_FGSM_untargeted_eps0.2.png
+  FGSM Targeted:   16.4% (164/1000)
+  Saved: results/MNIST_FGSM_targeted_eps0.2.png
+  PGD Untargeted:  100.0% (1000/1000)
+  Saved: results/MNIST_PGD_untargeted_eps0.2.png
+  PGD Targeted:    98.5% (985/1000)
+  Saved: results/MNIST_PGD_targeted_eps0.2.png
+
+--- MNIST eps=0.3 ---
+  FGSM Untargeted: 91.0% (910/1000)
+  Saved: results/MNIST_FGSM_untargeted_eps0.3.png
+  FGSM Targeted:   14.5% (145/1000)
+  Saved: results/MNIST_FGSM_targeted_eps0.3.png
+  PGD Untargeted:  100.0% (1000/1000)
+  Saved: results/MNIST_PGD_untargeted_eps0.3.png
+  PGD Targeted:    100.0% (1000/1000)
+  Saved: results/MNIST_PGD_targeted_eps0.3.png
+
+============================================================
+Step 4: Running Attacks on CIFAR-10
+============================================================
+
+--- CIFAR-10 eps=0.05 ---
+  FGSM Untargeted: 90.4% (904/1000)
+  Saved: results/CIFAR10_FGSM_untargeted_eps0.05.png
+  FGSM Targeted:   24.6% (246/1000)
+  Saved: results/CIFAR10_FGSM_targeted_eps0.05.png
+  PGD Untargeted:  100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_untargeted_eps0.05.png
+  PGD Targeted:    100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_targeted_eps0.05.png
+
+--- CIFAR-10 eps=0.1 ---
+  FGSM Untargeted: 90.2% (902/1000)
+  Saved: results/CIFAR10_FGSM_untargeted_eps0.1.png
+  FGSM Targeted:   16.0% (160/1000)
+  Saved: results/CIFAR10_FGSM_targeted_eps0.1.png
+  PGD Untargeted:  100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_untargeted_eps0.1.png
+  PGD Targeted:    100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_targeted_eps0.1.png
+
+--- CIFAR-10 eps=0.2 ---
+  FGSM Untargeted: 91.6% (916/1000)
+  Saved: results/CIFAR10_FGSM_untargeted_eps0.2.png
+  FGSM Targeted:   11.5% (115/1000)
+  Saved: results/CIFAR10_FGSM_targeted_eps0.2.png
+  PGD Untargeted:  100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_untargeted_eps0.2.png
+  PGD Targeted:    100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_targeted_eps0.2.png
+
+--- CIFAR-10 eps=0.3 ---
+  FGSM Untargeted: 91.2% (912/1000)
+  Saved: results/CIFAR10_FGSM_untargeted_eps0.3.png
+  FGSM Targeted:   11.3% (113/1000)
+  Saved: results/CIFAR10_FGSM_targeted_eps0.3.png
+  PGD Untargeted:  100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_untargeted_eps0.3.png
+  PGD Targeted:    100.0% (1000/1000)
+  Saved: results/CIFAR10_PGD_targeted_eps0.3.png
+
+============================================================
+Step 5: Summary Table
+============================================================
+
+MNIST Attack Success Rate (%):
+Attack                 eps=0.05    eps=0.1    eps=0.2    eps=0.3
+------------------------------------------------------------
+FGSM_untargeted            7.5      37.4      84.4      91.0
+FGSM_targeted              0.9       6.9      16.4      14.5
+PGD_untargeted            16.4      82.7     100.0     100.0
+PGD_targeted               2.3      39.6      98.5     100.0
+
+CIFAR10 Attack Success Rate (%):
+Attack                 eps=0.05    eps=0.1    eps=0.2    eps=0.3
+------------------------------------------------------------
+FGSM_untargeted           90.4      90.2      91.6      91.2
+FGSM_targeted             24.6      16.0      11.5      11.3
+PGD_untargeted           100.0     100.0     100.0     100.0
+PGD_targeted             100.0     100.0     100.0     100.0
+
+Done! Visualizations saved in results/ folder.
