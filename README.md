@@ -46,7 +46,9 @@ This will automatically:
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.13
 - PyTorch 2.11.0
 - torchvision 0.26.0
 - matplotlib 3.10.8
+- numpy 2.4.3
+- pillow 12.1.1
